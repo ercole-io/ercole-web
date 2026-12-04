@@ -1,7 +1,7 @@
 <template>
   <section>
     <div class="columns">
-      <div class="column">
+      <div class="column is-one-third">
         <BoxContent
           title="Agents With No Data"
           customStyle="padding: 0 20px 10px 20px"
@@ -19,7 +19,7 @@
           <Loading :isLoading="agentsLoading" style="min-height: 640px" />
         </BoxContent>
       </div>
-      <div class="column">
+      <div class="column is-one-third">
         <BoxContent
           title="Hosts With Missing Databases"
           customStyle="padding: 0 20px 10px 20px"
@@ -30,10 +30,37 @@
         >
           <p slot="customTitle">
             (<span class="collapsible-missingdb-header has-text-weight-bold">
-              {{ missingDbs.length }} </span
+              {{ missingDbsWithoutComments.length }} </span
             >)
           </p>
-          <MissingDbs :data="missingDbs" v-if="!missingDbsLoading" />
+          <MissingDbs
+            :data="missingDbsWithoutComments"
+            v-if="!missingDbsLoading"
+          />
+          <Loading :isLoading="missingDbsLoading" style="min-height: 640px" />
+        </BoxContent>
+      </div>
+      <div class="column is-one-third">
+        <BoxContent
+          title="Hosts With Missing Databases With Ignore Comments"
+          customStyle="padding: 0 20px 10px 20px"
+          class="is-size-5"
+          border
+          hasShadow
+          style="min-height: 660px"
+        >
+          <p slot="customTitle">
+            (<span
+              class="collapsible-missingdbcomments-header has-text-weight-bold"
+            >
+              {{ missingDbsWithComments.length }} </span
+            >)
+          </p>
+          <MissingDbs
+            :data="missingDbsWithComments"
+            noContentText="There are no Hosts With Missing Databases With Ignore Comments to show"
+            v-if="!missingDbsLoading"
+          />
           <Loading :isLoading="missingDbsLoading" style="min-height: 640px" />
         </BoxContent>
       </div>
@@ -138,6 +165,17 @@ export default {
     missingDbs() {
       return this.troubleshooting.missingDbs
     },
+    missingDbsWithoutComments() {
+      return this.missingDbs.filter(
+        (host) =>
+          !(host.missingDatabases || []).some((db) => !!db.ignoredComment)
+      )
+    },
+    missingDbsWithComments() {
+      return this.missingDbs.filter((host) =>
+        (host.missingDatabases || []).some((db) => !!db.ignoredComment)
+      )
+    },
     vHostsNoCluster() {
       return this.troubleshooting.vHostsNoCluster
     },
@@ -155,3 +193,9 @@ export default {
   },
 }
 </script>
+
+<style lang="scss">
+.collapsible-missingdbcomments-header {
+  color: #db1e1e;
+}
+</style>

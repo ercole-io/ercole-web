@@ -51,7 +51,7 @@
     />
 
     <NoContent
-      noContentText="There are no Hosts With Missing Databases to show"
+      :noContentText="noContentText"
       noContentHeight="630px"
       v-if="!total"
     />
@@ -70,6 +70,10 @@ export default {
     data: {
       type: Array,
       default: () => [],
+    },
+    noContentText: {
+      type: String,
+      default: 'There are no Hosts With Missing Databases to show',
     },
   },
   components: {
