@@ -369,7 +369,6 @@ export default {
         this.mysqlForm.type === 'HOST' ? this.mysqlForm.hosts : []
       this.mysqlForm.clusters =
         this.mysqlForm.type === 'CLUSTER' ? this.mysqlForm.clusters : []
-      this.mysqlForm.type === 'CLUSTER' ? this.mysqlForm.clusters : []
       this.mysqlForm.location =
         this.mysqlForm.location !== 'All' ? this.mysqlForm.location : ''
 

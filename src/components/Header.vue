@@ -29,7 +29,7 @@
             v-model="navigation"
             position="is-bottom-left"
             append-to-body
-            aria-role="menu"
+            v-bind="{ ariaRole: 'menu' }"
           >
             <template #trigger>
               <a class="navbar-item" role="button">
@@ -54,7 +54,7 @@
 
             <b-dropdown-item
               value="users"
-              aria-role="menuitem"
+              v-bind="{ ariaRole: 'menuitem' }"
               @click="openPage('users')"
               data-users-button
             >
@@ -64,7 +64,7 @@
 
             <b-dropdown-item
               value="groups"
-              aria-role="menuitem"
+              v-bind="{ ariaRole: 'menuitem' }"
               @click="openPage('groups')"
               data-groups-button
             >
@@ -74,7 +74,7 @@
 
             <b-dropdown-item
               value="roles"
-              aria-role="menuitem"
+              v-bind="{ ariaRole: 'menuitem' }"
               @click="openPage('roles')"
               data-groups-button
               v-if="isAdmin"
@@ -85,7 +85,7 @@
 
             <b-dropdown-item
               value="nodes"
-              aria-role="menuitem"
+              v-bind="{ ariaRole: 'menuitem' }"
               @click="openPage('nodes')"
               data-groups-button
               v-if="isAdmin"

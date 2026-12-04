@@ -3,6 +3,22 @@ import { createLocalVue, shallowMount } from '@vue/test-utils'
 import Vue from 'vue'
 import Vuex from 'vuex'
 
+const BDropdown = {
+  name: 'BDropdown',
+  props: {
+    ariaRole: String,
+  },
+  template: '<div :role="ariaRole"><slot name="trigger" /><slot /></div>',
+}
+
+const BDropdownItem = {
+  name: 'BDropdownItem',
+  props: {
+    ariaRole: String,
+  },
+  template: '<a :role="ariaRole" @click="$emit(\'click\')"><slot /></a>',
+}
+
 Vue.config.ignoredElements = [
   'b-navbar',
   'b-navbar-item',
@@ -21,17 +37,48 @@ const actions = {
 }
 const store = new Vuex.Store({
   actions,
+  getters: {
+    isAdmin: () => true,
+    getProvider: () => 'basic',
+    getUserRole: () => 'admin',
+    getUsername: () => 'admin',
+  },
 })
 
 const $t = () => {}
 
 describe('Header.vue', () => {
-  it('will dispatch logout action when click logout button', async () => {
-    const wrapper = shallowMount(Header, {
+  const mountHeader = () =>
+    shallowMount(Header, {
       store,
       localVue,
       mocks: { $t },
+      stubs: {
+        'b-dropdown': BDropdown,
+        'b-dropdown-item': BDropdownItem,
+      },
     })
+
+  it('provides ARIA roles through Buefy component props', () => {
+    const wrapper = mountHeader()
+    const dropdown = wrapper.findComponent(BDropdown)
+    const menuItems = wrapper.findAllComponents(BDropdownItem)
+
+    expect(dropdown.props('ariaRole')).toBe('menu')
+    expect(dropdown.attributes('role')).toBe('menu')
+    expect(menuItems.wrappers.map((item) => item.props('ariaRole'))).toEqual([
+      undefined,
+      'menuitem',
+      'menuitem',
+      'menuitem',
+      'menuitem',
+      undefined,
+      undefined,
+    ])
+  })
+
+  it('will dispatch logout action when click logout button', async () => {
+    const wrapper = mountHeader()
 
     wrapper.find('[data-logout-button]').trigger('click')
 
