@@ -93,6 +93,9 @@ export default {
     }
   },
   methods: {
+    toString(val) {
+      return _.toString(val)
+    },
     hostRedirect(e) {
       e.preventDefault()
       const value = _.split(e.target.innerHTML, ' - ', 1)[0].trim()

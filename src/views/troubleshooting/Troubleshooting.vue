@@ -166,15 +166,24 @@ export default {
       return this.troubleshooting.missingDbs
     },
     missingDbsWithoutComments() {
-      return this.missingDbs.filter(
-        (host) =>
-          !(host.missingDatabases || []).some((db) => !!db.ignoredComment)
-      )
+      return this.missingDbs
+        .map((host) => ({
+          ...host,
+          missingDatabases: (host.missingDatabases || []).filter(
+            (db) => !db.ignoredComment
+          ),
+        }))
+        .filter((host) => host.missingDatabases.length)
     },
     missingDbsWithComments() {
-      return this.missingDbs.filter((host) =>
-        (host.missingDatabases || []).some((db) => !!db.ignoredComment)
-      )
+      return this.missingDbs
+        .map((host) => ({
+          ...host,
+          missingDatabases: (host.missingDatabases || []).filter((db) =>
+            Boolean(db.ignoredComment)
+          ),
+        }))
+        .filter((host) => host.missingDatabases.length)
     },
     vHostsNoCluster() {
       return this.troubleshooting.vHostsNoCluster
